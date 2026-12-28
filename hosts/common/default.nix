@@ -119,6 +119,7 @@
     hyprshot
     kitty
     librewolf
+    chromium
 
     python3
     typst
@@ -150,6 +151,13 @@
     wantedBy = [ "sleep.target" ];
     before = [ "sleep.target" ];
   };
+
+  services.udev.packages = [
+    (pkgs.writeTextDir "lib/udev/rules.d/70-le75he.rules" ''
+      SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="ab50", ATTR{idProduct}=="ab75", MODE="0660", TAG+="uaccess"
+      SUBSYSTEM=="hidraw", KERNEL=="hidraw*", ATTRS{idVendor}=="ab50", ATTRS{idProduct}=="ab75", MODE="0660", TAG+="uaccess"
+    '')
+  ];
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
